@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymPulse – Track & Grow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ── Navigation ── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">💪</span>
+      <span class="brand-name">GymPulse</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active" data-tab="dashboard">Dashboard</a></li>
+      <li><a href="#" class="nav-link" data-tab="workout">Workout</a></li>
+      <li><a href="#" class="nav-link" data-tab="diet">Diet</a></li>
+      <li><a href="#" class="nav-link" data-tab="history">History</a></li>
+      <li><a href="#" class="nav-link" data-tab="suggest">Suggestions</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ── DASHBOARD TAB ── -->
+    <section id="tab-dashboard" class="tab-section active">
+      <h2 class="section-title">Today's Overview</h2>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🏋️</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-workouts-week">0</span>
+            <span class="stat-label">Workouts this week</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-calories-today">0</span>
+            <span class="stat-label">Calories today</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🥩</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-protein-today">0g</span>
+            <span class="stat-label">Protein today</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-streak">0</span>
+            <span class="stat-label">Day streak</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggestion Banner -->
+      <div class="suggestion-banner" id="dashSuggestion">
+        <div class="suggestion-icon">🤖</div>
+        <div class="suggestion-text">
+          <strong>Today's AI Recommendation</strong>
+          <p id="dashSuggestionText">Log at least one workout to get personalised recommendations.</p>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="panel">
+        <h3 class="panel-title">Recent Workouts</h3>
+        <ul class="activity-list" id="recentWorkouts">
+          <li class="empty-state">No workouts logged yet. Head to the Workout tab to get started!</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Recent Meals</h3>
+        <ul class="activity-list" id="recentMeals">
+          <li class="empty-state">No meals logged yet. Head to the Diet tab to get started!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── WORKOUT TAB ── -->
+    <section id="tab-workout" class="tab-section">
+      <h2 class="section-title">Log Workout</h2>
+
+      <div class="panel">
+        <form id="workoutForm" class="form-grid">
+          <div class="form-group full-width">
+            <label for="workoutDate">Date</label>
+            <input type="date" id="workoutDate" required />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="workoutType">Workout Type / Focus</label>
+            <select id="workoutType" required>
+              <option value="">Select muscle group / type</option>
+              <option value="chest">Chest</option>
+              <option value="back">Back</option>
+              <option value="shoulders">Shoulders</option>
+              <option value="legs">Legs</option>
+              <option value="arms">Arms (Biceps / Triceps)</option>
+              <option value="core">Core / Abs</option>
+              <option value="cardio">Cardio</option>
+              <option value="fullbody">Full Body</option>
+              <option value="rest">Active Rest / Mobility</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Exercises</label>
+            <div id="exerciseList">
+              <!-- dynamically added exercise rows -->
+            </div>
+            <button type="button" class="btn-secondary" id="addExerciseBtn">+ Add Exercise</button>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="workoutNotes">Notes (optional)</label>
+            <textarea id="workoutNotes" rows="2" placeholder="How did you feel? Any personal records?"></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <button type="submit" class="btn-primary">Save Workout</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── DIET TAB ── -->
+    <section id="tab-diet" class="tab-section">
+      <h2 class="section-title">Log Diet</h2>
+
+      <!-- Daily Calorie Goal -->
+      <div class="panel">
+        <h3 class="panel-title">Daily Goals</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="goalCalories">Calorie Goal (kcal)</label>
+            <input type="number" id="goalCalories" min="500" max="10000" placeholder="e.g. 2000" />
+          </div>
+          <div class="form-group">
+            <label for="goalProtein">Protein Goal (g)</label>
+            <input type="number" id="goalProtein" min="0" max="500" placeholder="e.g. 150" />
+          </div>
+          <div class="form-group full-width">
+            <button type="button" class="btn-secondary" id="saveGoalsBtn">Save Goals</button>
+          </div>
+        </div>
+
+        <!-- Progress bars -->
+        <div class="progress-section" id="dietProgressSection">
+          <div class="progress-item">
+            <span class="progress-label">Calories <span id="calProgress">0 / 0 kcal</span></span>
+            <div class="progress-bar"><div class="progress-fill calories" id="calBar" style="width:0%"></div></div>
+          </div>
+          <div class="progress-item">
+            <span class="progress-label">Protein <span id="proProgress">0 / 0 g</span></span>
+            <div class="progress-bar"><div class="progress-fill protein" id="proBar" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log a meal -->
+      <div class="panel">
+        <h3 class="panel-title">Add Meal</h3>
+        <form id="dietForm" class="form-grid">
+          <div class="form-group">
+            <label for="mealDate">Date</label>
+            <input type="date" id="mealDate" required />
+          </div>
+          <div class="form-group">
+            <label for="mealTime">Meal</label>
+            <select id="mealTime" required>
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snack">Snack / Pre-workout</option>
+              <option value="postworkout">Post-workout</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="mealName">Meal Description</label>
+            <input type="text" id="mealName" placeholder="e.g. Grilled chicken with rice" required />
+          </div>
+          <div class="form-group">
+            <label for="mealCalories">Calories (kcal)</label>
+            <input type="number" id="mealCalories" min="0" placeholder="e.g. 450" required />
+          </div>
+          <div class="form-group">
+            <label for="mealProtein">Protein (g)</label>
+            <input type="number" id="mealProtein" min="0" placeholder="e.g. 40" />
+          </div>
+          <div class="form-group">
+            <label for="mealCarbs">Carbs (g)</label>
+            <input type="number" id="mealCarbs" min="0" placeholder="e.g. 60" />
+          </div>
+          <div class="form-group">
+            <label for="mealFat">Fat (g)</label>
+            <input type="number" id="mealFat" min="0" placeholder="e.g. 10" />
+          </div>
+          <div class="form-group full-width">
+            <button type="submit" class="btn-primary">Save Meal</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── HISTORY TAB ── -->
+    <section id="tab-history" class="tab-section">
+      <h2 class="section-title">History</h2>
+
+      <div class="tab-bar">
+        <button class="inner-tab active" data-inner="workoutHistory">Workouts</button>
+        <button class="inner-tab" data-inner="dietHistory">Diet</button>
+      </div>
+
+      <div id="workoutHistory" class="inner-section active">
+        <div class="panel" id="workoutHistoryPanel">
+          <p class="empty-state">No workouts logged yet.</p>
+        </div>
+      </div>
+
+      <div id="dietHistory" class="inner-section">
+        <div class="panel" id="dietHistoryPanel">
+          <p class="empty-state">No meals logged yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SUGGESTIONS TAB ── -->
+    <section id="tab-suggest" class="tab-section">
+      <h2 class="section-title">Your Next Plan</h2>
+
+      <div class="panel suggest-header-panel">
+        <div class="suggest-hero">
+          <span class="suggest-hero-icon">🤖</span>
+          <p>Based on your workout and diet history, here is your personalised plan for today and the week ahead.</p>
+        </div>
+      </div>
+
+      <div id="suggestionsContainer">
+        <p class="empty-state panel">Log at least a few workouts and meals to get tailored recommendations.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/suggestions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
